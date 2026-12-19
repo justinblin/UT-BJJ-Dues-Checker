@@ -252,6 +252,7 @@ def load_last_id(state_path: Path) -> int:
 def write_csv(path: Path, rows: list[list[str]], append: bool) -> None:
     if not rows and append:
         return
+    path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a" if append else "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(rows)
 
@@ -270,9 +271,9 @@ def main() -> None:
     ap.add_argument("--llm-fallback", action="store_true",
                     help="if a username isn't found, ask Gemini to extract it from the typed text "
                          "(needs GEMINI_API_KEY and GEMINI_MODEL)")
-    ap.add_argument("--state", type=Path, default=Path("state.json"))
-    ap.add_argument("--success-file", type=Path, default=Path("success.csv"))
-    ap.add_argument("--failure-file", type=Path, default=Path("failure.csv"))
+    ap.add_argument("--state", type=Path, default=Path("runs/state.json"))
+    ap.add_argument("--success-file", type=Path, default=Path("runs/success.csv"))
+    ap.add_argument("--failure-file", type=Path, default=Path("runs/failure.csv"))
     args = ap.parse_args()
 
     expected = None
@@ -321,6 +322,8 @@ def main() -> None:
 
     write_csv(args.success_file, successes, append=True)
     write_csv(args.failure_file, failures, append=False)
+    
+    args.state.parent.mkdir(parents=True, exist_ok=True)
     args.state.write_text(json.dumps({"last_row_id": new_rows[-1].row_id}))
 
 

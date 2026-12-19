@@ -1,6 +1,7 @@
 .env
-state.json
+runs/
 *.csv
 !docs/example.csv
 __pycache__/
+.pytest_cache/
 .venv

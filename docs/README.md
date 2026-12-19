@@ -15,7 +15,13 @@ Put the CSV in the root folder, then
 python dues_parser.py "UT RecSports.csv" --amount 95 --dry-run   # preview
 python dues_parser.py "UT RecSports.csv" --amount 95             # for real
 ```
-`--amount` is the expected dues (e.g. `95`) or `skip`. Results go to `success.csv` (appended) and `failure.csv` (overwritten, fix by hand). `state.json` tracks the last row processed; delete it to reprocess everything.
+Flags:
+`--amount` (required; expected dues like `95`, or `skip`)
+`--dry-run` (preview only)
+`--llm-fallback` (Gemini retries usernames not found; needs `GEMINI_API_KEY` and `GEMINI_MODEL`)
+`--state` / `--success-file` / `--failure-file` (custom file paths).
+
+Output goes in `runs/`: `success.csv` (appended), `failure.csv` (overwritten, fix by hand). `state.json` tracks the last row processed; delete it to reprocess everything.
 
 
 ## Situation
