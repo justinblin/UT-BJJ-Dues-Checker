@@ -1,0 +1,6 @@
+.env
+state.json
+*.csv
+!docs/example.csv
+__pycache__/
+.venv

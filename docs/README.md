@@ -1,3 +1,21 @@
+## Setup Instructions
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+Copy `.env.example` to `.env` and fill in the bot token, server ID, and role IDs. The bot needs Manage Roles, a role above Member/Prospective Member, and the Server Members Intent.
+
+
+## Running Instructions
+Put the CSV in the root folder, then
+```powershell
+python dues_parser.py "UT RecSports.csv" --amount 95 --dry-run   # preview
+python dues_parser.py "UT RecSports.csv" --amount 95             # for real
+```
+`--amount` is the expected dues (e.g. `95`) or `skip`. Results go to `success.csv` (appended) and `failure.csv` (overwritten, fix by hand). `state.json` tracks the last row processed; delete it to reprocess everything.
+
+
 ## Situation
 Want to parse dues for club, then add user to the "Member" role on Discord and remove the "Prospective Member" role.
 
