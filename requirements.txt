@@ -1,2 +1,4 @@
 requests
 python-dotenv
+google-genai  # only needed for --llm-fallback
+pytest

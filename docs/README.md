@@ -4,7 +4,9 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
-Copy `.env.example` to `.env` and fill in the bot token, server ID, and role IDs. The bot needs Manage Roles, a role above Member/Prospective Member, and the Server Members Intent.
+Copy `docs/.env.example` to `.env` in the project root and fill in the bot token, server ID, and role IDs. The bot needs Manage Roles, a role above Member/Prospective Member, and the Server Members Intent.
+
+Optional, only for `--llm-fallback`: set `GEMINI_API_KEY` and `GEMINI_MODEL` (a model code from Google's Gemini API models page) in `.env`.
 
 
 ## Running Instructions
@@ -30,6 +32,7 @@ What exactly is the program doing?
         Parse out the "Amount" section & check it's $80.00 or $95.00
             Flag for what amount to check for or skip check
         Parse out the "Notes" section & get the Discord username
+            Send to LLM if normal parsing fails
     Use the Discord API to add/remove the roles from the user
     Record the rows that failed in a file (replace)
         Manually add after run
